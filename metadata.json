@@ -1,0 +1,6 @@
+{
+  "name": "Item Inventory Table",
+  "description": "A searchable, sortable table of items with copy-to-clipboard functionality and row selection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
