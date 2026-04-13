@@ -214,27 +214,11 @@ export default function App() {
                       </div>
                     </TableHead>
                     <TableHead 
-                      className="cursor-pointer hover:text-primary transition-colors"
-                      onClick={() => handleSort("code")}
-                    >
-                      <div className="flex items-center">
-                        Code <SortIcon column="code" />
-                      </div>
-                    </TableHead>
-                    <TableHead 
                       className="cursor-pointer hover:text-primary transition-colors text-right"
                       onClick={() => handleSort("retail_price")}
                     >
                       <div className="flex items-center justify-end">
                         Retail Price <SortIcon column="retail_price" />
-                      </div>
-                    </TableHead>
-                    <TableHead 
-                      className="cursor-pointer hover:text-primary transition-colors text-right"
-                      onClick={() => handleSort("wholesale_price")}
-                    >
-                      <div className="flex items-center justify-end">
-                        Wholesale <SortIcon column="wholesale_price" />
                       </div>
                     </TableHead>
                   </TableRow>
@@ -263,12 +247,12 @@ export default function App() {
                           {item.no}
                         </TableCell>
                         <TableCell className="font-medium">
-                          <div className="flex items-center justify-between group/cell">
+                          <div className="flex bg-gray-100 items-center justify-between group/cell">
                             <span className="truncate max-w-50">{item.item_name}</span>
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 opacity-0 group-hover/cell:opacity-100 transition-opacity"
+                              className="h-8 w-8 opacity-100 transition-opacity"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 copyToClipboard(item.item_name, "Item Name");
@@ -278,20 +262,15 @@ export default function App() {
                             </Button>
                           </div>
                         </TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className="font-mono font-normal">
-                            {item.code}
-                          </Badge>
-                        </TableCell>
                         <TableCell className="text-right">
-                          <div className="flex items-center justify-end gap-2 group/price">
+                          <div className="flex items-center bg-gray-100 justify-end gap-2 group/price">
                             <span className="font-semibold text-primary">
                               ${item.retail_price.toFixed(2)}
                             </span>
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="h-8 w-8 opacity-0 group-hover/price:opacity-100 transition-opacity"
+                              className="h-8 w-8 opacity-100 transition-opacity"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 copyToClipboard(item.retail_price, "Retail Price");
@@ -300,9 +279,6 @@ export default function App() {
                               <Copy className="h-4 w-4" />
                             </Button>
                           </div>
-                        </TableCell>
-                        <TableCell className="text-right text-muted-foreground">
-                          ${item.wholesale_price.toFixed(2)}
                         </TableCell>
                       </motion.tr>
                     ))}
